@@ -19,5 +19,6 @@ while True:
         print(f"{first_stock[0]} : {first_stock[1]}")
         print()
     except KeyboardInterrupt:
-        print("\nSubscriber stopped.")
+        print()
+        print("Subscriber stopped")
         break

@@ -91,9 +91,9 @@ metrics = pd.DataFrame({
         "CAGR %",
         "Annual volatility %",
         "Sharpe ratio",
-        "Maximum Drawdown %",
-        "Win Rate %",
-        "Number of Trades"
+        "Maximum drawdown %",
+        "Win rate %",
+        "Number of trades"
     ],
     "Value": [
         round(initial_value, 2),

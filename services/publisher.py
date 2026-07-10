@@ -14,7 +14,7 @@ prices = pd.read_csv(
 )
 
 print()
-print("MARKET DATA PUBLISHER")
+print("Market data publisher")
 print()
 
 for timestamp, row in prices.iterrows():

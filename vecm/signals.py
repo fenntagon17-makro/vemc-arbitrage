@@ -56,7 +56,7 @@ def plot_zscore(df):
     plt.axhline(2, color="red", linestyle="-")
     plt.axhline(-2, color="green", linestyle="--")
     plt.axhline(0, color="black")
-    plt.title("spread Z-Score")
+    plt.title("spread ZScore")
     plt.tight_layout()
     plt.savefig(
         REPORT_FIGURES /
