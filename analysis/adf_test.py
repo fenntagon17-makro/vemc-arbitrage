@@ -1,24 +1,13 @@
-"""
-Augmented Dickey-Fuller (ADF) Test Module
-
-Checks stationarity of:
-1. Price series
-2. Return series
-"""
 from pathlib import Path
 
 REPORT_FOLDER = Path("reports/tables")
 REPORT_FOLDER.mkdir(parents=True, exist_ok=True)
 
 from pathlib import Path
-
 import pandas as pd
-
 from statsmodels.tsa.stattools import adfuller
 
-
 PRICE_FILE = Path("data/raw/prices.csv")
-
 
 def load_prices():
 
@@ -27,93 +16,71 @@ def load_prices():
         index_col=0,
         parse_dates=True
     )
-
     return prices
 
-
 def adf(series):
-
     result = adfuller(series)
-
     return {
-        "ADF Statistic": result[0],
-        "p-value": result[1],
-        "Lags Used": result[2],
+        "ADF statistic": result[0],
+        "p value": result[1],
+        "Lags used": result[2],
         "Observations": result[3],
-        "Critical Values": result[4],
+        "Critical values": result[4],
     }
 
 
 def print_result(asset, result):
-
-    print("\n" + "=" * 60)
-
     print(asset)
+    print(f"ADF statistic : {result['ADF statistic']:.4f}")
+    print(f"p value       : {result['p value']:.6f}")
+    print("Critical values")
 
-    print("=" * 60)
-
-    print(f"ADF Statistic : {result['ADF Statistic']:.4f}")
-
-    print(f"p-value       : {result['p-value']:.6f}")
-
-    print("Critical Values")
-
-    for key, value in result["Critical Values"].items():
-
+    for key, value in result["Critical values"].items():
         print(f"{key}: {value:.4f}")
-
-    if result["p-value"] < 0.05:
-
-        print("\nStationary")
-
+    if result["p value"] < 0.05:
+        print()
+        print("Stationary")
+        print()
     else:
-
-        print("\nNon-Stationary")
+        print()
+        print("Non-Stationary")
+        print()
+    print("--")
+    print()
 
 
 def main():
-
     prices = load_prices()
     returns = prices.pct_change().dropna()
-
     results = []
 
-    print("\n")
-    print("#" * 60)
-    print("ADF TEST ON PRICES")
-    print("#" * 60)
+    print("ADF test on prices")
+    print()
 
     for asset in prices.columns:
-
         result = adf(prices[asset])
-
         print_result(asset, result)
-
         results.append({
             "Asset": asset,
             "Series": "Price",
-            "ADF Statistic": result["ADF Statistic"],
-            "p-value": result["p-value"],
-            "Stationary": result["p-value"] < 0.05
+            "ADF statistic": result["ADF statistic"],
+            "p value": result["p value"],
+            "Stationary": result["p value"] < 0.05
         })
 
-    print("\n")
-    print("#" * 60)
-    print("ADF TEST ON RETURNS")
-    print("#" * 60)
+    print()
+    print("ADF test on returns ")
+    print()
 
     for asset in returns.columns:
-
         result = adf(returns[asset])
-
         print_result(asset, result)
-
         results.append({
             "Asset": asset,
             "Series": "Return",
-            "ADF Statistic": result["ADF Statistic"],
-            "p-value": result["p-value"],
-            "Stationary": result["p-value"] < 0.05
+            "ADF statistic": result["ADF statistic"],
+            "p value": result["p value"],
+            "Stationary": result["p value"] < 0.05
         })
 
     results_df = pd.DataFrame(results)
@@ -123,9 +90,10 @@ def main():
         index=False
     )
 
-    print("\nADF results saved to:")
+    print()
+    print("ADF results are saved to:")
+    print()
     print(REPORT_FOLDER / "adf_results.csv")
-
 
 if __name__ == "__main__":
 

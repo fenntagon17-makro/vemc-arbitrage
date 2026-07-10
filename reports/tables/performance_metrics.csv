@@ -1,10 +1,10 @@
 Metric,Value
-Initial Portfolio,100000.0
-Final Portfolio,110109.57
-Total Return (%),10.11
-CAGR (%),1.41
-Annual Volatility (%),20.22
-Sharpe Ratio,0.072
-Maximum Drawdown (%),-34.23
-Win Rate (%),50.92
+Initial portfolio,100000.0
+Final portfolio,110109.57
+Total return %,10.11
+CAGR %,1.41
+Annual volatility %,20.22
+Sharpe ratio,0.072
+Maximum Drawdown %,-34.23
+Win Rate %,50.92
 Number of Trades,98.0

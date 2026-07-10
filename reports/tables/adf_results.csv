@@ -1,4 +1,4 @@
-Asset,Series,ADF Statistic,p-value,Stationary
+Asset,Series,ADF statistic,p value,Stationary
 AAPL,Price,-0.503127304227054,0.8914047779107432,False
 AMD,Price,0.5890785845097768,0.9873433185936934,False
 AMZN,Price,-1.2604566069294012,0.6470638192245246,False
