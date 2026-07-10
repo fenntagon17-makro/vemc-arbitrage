@@ -1,0 +1,17 @@
+numpy
+pandas
+matplotlib
+plotly
+
+statsmodels
+scipy
+cvxpy
+
+redis
+pyzmq
+
+yfinance
+
+scikit-learn
+
+tqdm
